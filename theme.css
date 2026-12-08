@@ -8,7 +8,6 @@
 	--red-hsl: 0, 52, 55.9;
 	--red-deep: #c43131;
 	--text: #2d2c2c;
-	--heading-text: #000000;
 	--light-text: #949494;
 
 	--highlight: #f3e118;
@@ -20,14 +19,11 @@
 
 	--border-width: 1px; /* default */
 
-	/* #988982 */
-
 	/* Dark Mode */
 	--dark-bg: #2f2a27;
 	--dark-secondary: #38312e;
 	--dark-alternate: #988982;
 	--dark-light-text: #473e3a;
-	--dark-lightness: #bbb1ac;
 
 	/* Headings */
 	--h1: 2.5em;
@@ -39,6 +35,46 @@
 	--text-on-accent-inverted: var(--red); /* text on light */
 }
 
+/* Shared theme variables */
+.theme-dark,
+.theme-light {
+	--background-modifier-border-hover: var(--red-deep);
+	--background-modifier-border-focus: var(--red-deep);
+	--background-modifier-message: var(--red);
+
+	--background-modifier-error: var(--red);
+	--background-modifier-error-rgb: var(--red-rgb);
+	--background-modifier-error-hover: var(--red-deep);
+
+	--background-modifier-success: var(--red);
+	--background-modifier-success-rgb: var(--red-rgb);
+
+	--interactive-accent: var(--red);
+	--interactive-accent-hsl: var(--red-hsl);
+	--interactive-accent-hover: var(--red);
+
+	--list-marker-color-hover: var(--red-deep);
+	--list-bullet-end-padding: 20px;
+
+	--text-faint: var(--light-text);
+	--text-error: var(--red);
+	--text-accent: var(--red);
+	--text-accent-hover: var(--red-deep);
+
+	--nav-item-color: var(--text-muted);
+	--nav-item-color-active: var(--main-bg);
+	--nav-item-color-selected: var(--main-bg);
+	--nav-item-color-highlighted: var(--main-bg);
+	--nav-item-background-active: var(--red);
+	--nav-item-background-selected: var(--red);
+
+	--scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.2);
+	--scrollbar-bg: rgba(0, 0, 0, 0.05);
+	--scrollbar-thumb-bg: rgba(0, 0, 0, 0.1);
+	--highlight-mix-blend-mode: darken;
+}
+
+/* Dark theme variables */
 .theme-dark {
 	--background-primary: var(--dark-bg);
 	--background-primary-alt: var(--dark-secondary);
@@ -51,17 +87,6 @@
 	--background-modifier-active-hover: var(--dark-secondary);
 
 	--background-modifier-border: var(--dark-secondary);
-	--background-modifier-border-hover: var(--red-deep);
-	--background-modifier-border-focus: var(--red-deep);
-
-	--background-modifier-message: var(--red); /* messages background */
-
-	--background-modifier-error: var(--red);
-	--background-modifier-error-rgb: var(--red-rgb);
-	--background-modifier-error-hover: var(--red-deep);
-
-	--background-modifier-success: var(--red);
-	--background-modifier-success-rgb: var(--red-rgb);
 
 	--background-modifier-form-field: var(--dark-bg);
 
@@ -69,42 +94,25 @@
 
 	--interactive-normal: var(--dark-light-text);
 	--interactive-hover: var(--dark-secondary);
-	--interactive-accent: var(--red);
-	--interactive-accent-hsl: var(--red-hsl);
-	--interactive-accent-hover: var(--red);
 
 	--text-normal: var(--main-bg);
 	--text-muted: var(--beige);
-	--text-faint: var(--light-text);
 
-	--text-error: var(--red);
 	--text-success: #ccff00;
-	--text-accent: var(--red);
-	--text-accent-hover: var(--red-deep);
 
 	--text-highlight-bg: var(--highlight-dark);
 	--text-selection: #171413;
 
-	--nav-item-color: var(--text-muted);
 	--nav-item-color-hover: var(--main-bg);
-	--nav-item-color-active: var(--main-bg);
-	--nav-item-color-selected: var(--main-bg);
-	--nav-item-color-highlighted: var(--main-bg);
 	--nav-item-background-hover: var(--dark-bg);
-	--nav-item-background-active: var(--red);
-	--nav-item-background-selected: var(--red);
 
-	--scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.2);
-	--scrollbar-bg: rgba(0, 0, 0, 0.05);
-	--scrollbar-thumb-bg: rgba(0, 0, 0, 0.1);
-
-	--highlight-mix-blend-mode: darken;
 	--alternate-lights: var(--dark-alternate);
 	--modal-buttons: var(--main-bg);
 	--pre-bg: var(--background-primary-alt);
 	--handle-icon: var(--main-bg);
 }
 
+/* Light theme variables */
 .theme-light {
 	--background-primary: var(--main-bg);
 	--background-primary-alt: var(--beige);
@@ -117,17 +125,6 @@
 	--background-modifier-active-hover: var(--dark-beige);
 
 	--background-modifier-border: var(--beige);
-	--background-modifier-border-hover: var(--red-deep);
-	--background-modifier-border-focus: var(--red-deep);
-
-	--background-modifier-error: var(--red);
-	--background-modifier-error-rgb: var(--red-rgb);
-	--background-modifier-error-hover: var(--red-deep);
-
-	--background-modifier-success: var(--red);
-	--background-modifier-success-rgb: var(--red-rgb);
-
-	--background-modifier-message: var(--red); /* messages background */
 
 	--background-modifier-form-field: var(--main-bg);
 
@@ -135,35 +132,18 @@
 
 	--interactive-normal: var(--beige);
 	--interactive-hover: var(--light-beige);
-	--interactive-accent: var(--red);
-	--interactive-accent-hsl: var(--red-hsl);
-	--interactive-accent-hover: var(--red);
 
 	--text-normal: var(--text);
 	--text-muted: var(--light-text);
-	--text-faint: var(--light-text);
 
-	--text-error: var(--red);
 	--text-success: var(--green);
-	--text-accent: var(--red);
-	--text-accent-hover: var(--red-deep);
 
 	--text-highlight-bg: var(--highlight);
 	--text-selection: var(--dark-beige);
 
-	--nav-item-color: var(--text-muted);
 	--nav-item-color-hover: var(--text);
-	--nav-item-color-active: var(--main-bg);
-	--nav-item-color-selected: var(--main-bg);
-	--nav-item-color-highlighted: var(--main-bg);
 	--nav-item-background-hover: var(--dark-beige);
-	--nav-item-background-active: var(--red);
-	--nav-item-background-selected: var(--red);
 
-	--scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.2);
-	--scrollbar-bg: rgba(0, 0, 0, 0.05);
-	--scrollbar-thumb-bg: rgba(0, 0, 0, 0.1);
-	--highlight-mix-blend-mode: darken;
 	--alternate-lights: var(--light-beige);
 	--modal-buttons: var(--text-faint);
 	--pre-bg: var(--light-beige);
@@ -189,7 +169,9 @@ body {
 	--titlebar-background: var(--darky-dark);
 	--titlebar-background-focused: var(--darky-dark);
 
+	--ribbon-background: var(--background-primary-alt);
 	--ribbon-background-collapsed: var(--background-primary-alt);
+	--status-bar-background: var(--background-primary-alt);
 
 	--tab-background-active: var(--background-primary-alt);
 	--tab-container-background: var(--background-secondary);
@@ -208,8 +190,6 @@ body {
 	--divider-vertical-height: calc(100% - 90px) !important;
 
 	--tag-background: rgba(var(--red-rgb), 0.1);
-
-	/* --callout-title-color: white; */
 }
 
 .inline-title {
@@ -260,6 +240,7 @@ body {
 
 .workspace-ribbon.mod-right.is-collapsed {
 	border-left: 0;
+	background-color: var(--ribbon-background-collapsed);
 }
 
 .workspace-tab-header,
@@ -267,14 +248,11 @@ body {
 	cursor: pointer;
 }
 
-.workspace-ribbon,
 .workspace-tabs,
 .workspace-tab-container-before.is-before-active,
 .workspace-tab-header.is-after-active,
 .workspace-tabs .workspace-leaf,
-.workspace-tab-header.is-active,
-.workspace-ribbon.is-collapsed,
-.status-bar {
+.workspace-tab-header.is-active {
 	background: var(--background-primary-alt);
 }
 
@@ -322,10 +300,7 @@ body:not(.is-mobile)
 	color: var(--handle-icon);
 }
 
-.view-header {
-	background: var(--background-primary-alt);
-}
-
+.view-header,
 .is-focused .workspace-leaf.mod-active .view-header {
 	background: var(--background-primary-alt);
 }
@@ -361,10 +336,6 @@ body:not(.is-mobile)
 	background: transparent;
 }
 
-.nav-buttons-container {
-	padding: 4px;
-}
-
 .suggestion-item.is-selected {
 	background-color: var(--background-primary-alt);
 	border-radius: 5px;
@@ -385,6 +356,14 @@ body:not(.is-mobile) .modal-container .modal-bg {
 	font-family: var(--font-monospace) !important;
 	color: var(--text-muted);
 	opacity: 0.8;
+}
+
+.markdown-preview-view,
+.markdown-source-view {
+	--link-unresolved-color: var(--red);
+	--link-unresolved-opacity: 1;
+	--link-unresolved-decoration-color: var(--text-faint);
+	--link-unresolved-decoration-style: dashed;
 }
 
 .markdown-preview-section,
@@ -412,14 +391,6 @@ body:not(.is-mobile) .modal-container .modal-bg {
 .markdown-preview-view pre {
 	border: 2px solid var(--background-primary-alt);
 	border-radius: 10px;
-}
-
-.markdown-preview-view ul {
-	padding-left: 30px;
-}
-
-.markdown-preview-view ol {
-	padding-left: 25px;
 }
 
 .markdown-preview-view ul li {
@@ -507,12 +478,8 @@ blockquote {
 	content: "\25BA";
 }
 
-.markdown-preview-view .internal-link.is-unresolved {
-	color: var(--text-muted);
-	opacity: 1;
-}
-
 .nav-buttons-container {
+	padding: 4px;
 	border-radius: 5px;
 }
 
@@ -531,10 +498,6 @@ blockquote {
 
 .side-dock-ribbon-action:hover {
 	color: var(--text-normal);
-}
-
-.markdown-preview-view .task-list-item {
-	padding-inline-start: 25px;
 }
 
 .graph-control-section input[type="range"] {
