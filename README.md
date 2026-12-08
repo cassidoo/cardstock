@@ -10,20 +10,28 @@
 
 ## To use
 
-Install it!
+Install the theme, and the recommended fonts.
 
-You can do this in Obsidian itself:
+There are some font defaults that will work out of the box, but I recommend you install these fonts (for free!) for the full intended theme design:
+
+- [Source Serif](https://fonts.google.com/specimen/Source+Serif+4)
+- [DM Sans](https://fonts.google.com/specimen/DM+Sans)
+
+For the theme itself, you have three options:
+
+### In Obsidian itself
 
 - Open Obsidian Settings
 - Go to Appearance and click `Manage`
 - Under community themes search for "cardstock" and click `Use`
 
-Or, you can clone this repository into your `.obsidian/themes` folder in your vault.
+### From the Obsidian themes website
 
-There are some font defaults that will work out of the box, but I recommend you install these fonts (for free!) for the full theme design:
+Go to the theme directly from the [Obsidian Themes website](https://community.obsidian.md/themes/cardstock) and click "Add to Obsidian", and it'll open up your installed app to the theme.
 
-- [Source Serif](https://fonts.google.com/specimen/Source+Serif+4)
-- [DM Sans](https://fonts.google.com/specimen/DM+Sans)
+### Manually from this repository
+
+You can clone this repository into your `.obsidian/themes` folder in your vault.
 
 ## Development and cutting a new release
 
