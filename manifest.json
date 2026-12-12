@@ -1,7 +1,8 @@
 {
 	"name": "Cardstock",
-	"version": "2.0.8",
+	"version": "2.0.10",
 	"minAppVersion": "1.0.0",
 	"author": "cassidoo",
-	"authorUrl": "https://github.com/cassidoo"
+	"authorUrl": "https://github.com/cassidoo",
+	"fundingUrl": "https://patreon.com/cassidoo"
 }
