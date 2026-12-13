@@ -62,7 +62,7 @@
 	--text-accent-hover: var(--red-deep);
 
 	--nav-item-color: var(--text-muted);
-	--nav-item-color-active: var(--main-bg);
+	--nav-item-color-active: var(--text-normal);
 	--nav-item-color-selected: var(--main-bg);
 	--nav-item-color-highlighted: var(--main-bg);
 	--nav-item-background-active: var(--red);
@@ -91,6 +91,8 @@
 	--background-modifier-form-field: var(--dark-bg);
 
 	--callout-blend-mode: normal;
+
+	--control-border-color: var(--dark-secondary);
 
 	--interactive-normal: var(--dark-light-text);
 	--interactive-hover: var(--dark-secondary);
@@ -130,6 +132,8 @@
 
 	--code-background: var(--light-beige);
 
+	--control-border-color: var(--dark-beige);
+
 	--interactive-normal: var(--beige);
 	--interactive-hover: var(--light-beige);
 
@@ -152,15 +156,15 @@
 
 html,
 body {
-	font-size: 20px !important;
+	--font-text-size: 20px;
 	color: var(--text-normal);
 	--font-headings:
 		"Source Serif Pro", "Source Serif 4", "Source Serif", "Rockwell",
 		"New York", serif;
 	--font-text: "DM Sans", "Avenir Next", "Avenir", sans-serif;
-	--font-monospace: MonoLisa, "Source Code Pro", monospace;
+	--font-monospace: "MonoLisaCode", "Source Code Pro", monospace;
 
-	--inline-title-size: 0.8rem;
+	--inline-title-size: 16px;
 	--inline-title-color: var(--text-muted);
 	--inline-title-weight: 700;
 
@@ -187,9 +191,12 @@ body {
 	--scrollbar-bg: var(--darky-dark);
 	--scrollbar-thumb-bg: var(--darky-dark);
 
-	--divider-vertical-height: calc(100% - 90px) !important;
-
 	--tag-background: rgba(var(--red-rgb), 0.1);
+}
+
+body,
+body.is-hidden-frameless {
+	--divider-vertical-height: calc(100% - 90px);
 }
 
 .inline-title {
@@ -206,8 +213,8 @@ body {
 	color: var(--red);
 }
 
-.cm-hashtag {
-	font-family: var(--font-monospace) !important;
+.cm-s-obsidian .cm-hashtag {
+	font-family: var(--font-monospace);
 	font-size: 0.65rem;
 }
 
@@ -216,7 +223,7 @@ body {
 }
 
 .workspace-split.mod-root .view-content {
-	border-radius: 10px !important;
+	border-radius: 10px;
 }
 
 .cm-header-1,
@@ -353,9 +360,13 @@ body:not(.is-mobile) .modal-container .modal-bg {
 
 .CodeMirror-linenumber,
 .cm-formatting {
-	font-family: var(--font-monospace) !important;
 	color: var(--text-muted);
 	opacity: 0.8;
+}
+
+.markdown-source-view .CodeMirror-linenumber,
+.markdown-source-view .cm-s-obsidian span.cm-formatting {
+	font-family: var(--font-monospace);
 }
 
 .markdown-preview-view,
@@ -378,9 +389,10 @@ body:not(.is-mobile) .modal-container .modal-bg {
 	font-size: var(--h1);
 }
 
-.HyperMD-codeblock {
-	line-height: 1.5 !important;
-	color: var(--red) !important;
+.markdown-source-view .cm-s-obsidian .HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock {
+	line-height: 1.5;
+	color: var(--red);
 }
 
 .nav-file-title,
@@ -437,9 +449,11 @@ thead,
 }
 
 .markdown-preview-view blockquote {
+	--blockquote-border-color: var(--red);
+	--blockquote-border-thickness: 2px;
 	border: 0px solid;
-	border-color: var(--red) !important;
-	border-left-width: 2px !important;
+	border-color: var(--blockquote-border-color);
+	border-left-width: var(--blockquote-border-thickness);
 	line-height: 1.5;
 	margin: 0;
 	padding-top: 10px;
@@ -559,6 +573,65 @@ blockquote {
 
 .titlebar-button svg {
 	vertical-align: baseline;
+}
+
+/* Obsidian draws control edges with box-shadow, this removes it so a border is the only edge */
+select,
+.combobox-button,
+.dropdown,
+.modal.mod-settings
+	button:not(.clickable-icon):not(.mod-cta):not(.mod-warning) {
+	--input-shadow: none;
+	--input-shadow-hover: none;
+	border: var(--border-width) solid var(--control-border-color);
+}
+
+/* stops cutting off color ring on focus */
+input[type="color"] {
+	height: calc(var(--swatch-height) + 4px);
+}
+
+.tree-item-self.is-active {
+	color: var(--main-bg);
+}
+
+body:not(.is-grabbing) .tree-item-self.is-active:hover {
+	color: var(--beige);
+}
+
+body:not(.is-phone)
+	.vertical-tab-header-group-container
+	.vertical-tab-nav-item.is-active {
+	color: var(--main-bg);
+	background-color: var(--nav-item-background-active);
+}
+
+body:not(.is-phone)
+	.vertical-tab-header-group-container
+	.vertical-tab-nav-item.is-active
+	.vertical-tab-nav-item-icon {
+	color: var(--main-bg);
+}
+
+@media (hover: hover) {
+	.vertical-tab-header-group-container
+		.vertical-tab-nav-item:not(.is-active):hover {
+		color: var(--nav-item-color-hover);
+		background-color: var(--nav-item-background-hover);
+	}
+}
+
+.tree-item-self.is-clickable,
+.vertical-tab-header-group-container .vertical-tab-nav-item,
+.modal.mod-settings button,
+.modal.mod-settings .clickable-icon:not([aria-disabled="true"]) {
+	--cursor: pointer;
+}
+
+.modal.mod-settings select:not(:disabled):not(.mod-disabled),
+.modal.mod-settings .combobox-button:not(:disabled):not(.mod-disabled),
+.modal.mod-settings .dropdown:not(:disabled):not(.mod-disabled) {
+	cursor: pointer;
 }
 
 h1::selection,
