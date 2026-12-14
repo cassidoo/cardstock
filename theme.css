@@ -92,7 +92,7 @@
 
 	--callout-blend-mode: normal;
 
-	--control-border-color: var(--dark-secondary);
+	--control-border-color: var(--dark-light-text);
 
 	--interactive-normal: var(--dark-light-text);
 	--interactive-hover: var(--dark-secondary);
@@ -269,6 +269,11 @@ body:not(.is-mobile)
 	background-color: var(--background-primary-alt);
 }
 
+.side-dock-ribbon,
+.workspace-sidedock-vault-profile {
+	--divider-color: var(--darky-dark);
+}
+
 body:not(.is-mobile)
 	.workspace-split.mod-left-split
 	.workspace-sidedock-vault-profile
@@ -365,7 +370,7 @@ body:not(.is-mobile) .modal-container .modal-bg {
 }
 
 .markdown-source-view .CodeMirror-linenumber,
-.markdown-source-view .cm-s-obsidian span.cm-formatting {
+.markdown-source-view.cm-s-obsidian span.cm-formatting {
 	font-family: var(--font-monospace);
 }
 
@@ -389,7 +394,6 @@ body:not(.is-mobile) .modal-container .modal-bg {
 	font-size: var(--h1);
 }
 
-.markdown-source-view .cm-s-obsidian .HyperMD-codeblock,
 .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-codeblock {
 	line-height: 1.5;
 	color: var(--red);
@@ -586,6 +590,10 @@ select,
 	border: var(--border-width) solid var(--control-border-color);
 }
 
+.theme-dark .modal.mod-settings {
+	--dropdown-background-hover: var(--dark-bg);
+}
+
 /* stops cutting off color ring on focus */
 input[type="color"] {
 	height: calc(var(--swatch-height) + 4px);
@@ -622,6 +630,7 @@ body:not(.is-phone)
 }
 
 .tree-item-self.is-clickable,
+.side-dock-ribbon .clickable-icon,
 .vertical-tab-header-group-container .vertical-tab-nav-item,
 .modal.mod-settings button,
 .modal.mod-settings .clickable-icon:not([aria-disabled="true"]) {
